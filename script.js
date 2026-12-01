@@ -20,7 +20,7 @@
   var constellations = [];
   var shootingStars = [];
   var nextMeteorAt = 2400;
-  var scrollY = window.scrollY || window.pageYOffset || 0;
+  var scrollY = prefersReducedMotion ? 0 : window.scrollY;
 
   var STAR_COLORS = [
     '#FFFFFF',
@@ -31,13 +31,16 @@
   ];
 
   function resize() {
-    w = window.innerWidth;
-    h = window.innerHeight;
+    var width = canvas.clientWidth;
+    var height = canvas.clientHeight;
+    if (width === w && height === h) return false;
+
+    w = width;
+    h = height;
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return true;
   }
 
   /* Pick horizontal positions biased toward outer sky or full sky */
@@ -357,17 +360,14 @@
   }
 
   window.addEventListener('scroll', function () {
-    scrollY = window.scrollY || window.pageYOffset || 0;
-    if (prefersReducedMotion) {
-      draw(0);
-    }
+    if (!prefersReducedMotion) scrollY = window.scrollY;
   }, { passive: true });
 
   var resizeTimer;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      resize();
+      if (!resize()) return;
       seed();
       if (prefersReducedMotion) draw(0);
     }, 180);
