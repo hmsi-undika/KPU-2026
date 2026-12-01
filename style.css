@@ -4,22 +4,23 @@
    ═══════════════════════════════════════════════ */
 
 :root {
-  --sky-1: #060A18;
-  --sky-2: #0B1026;
-  --sky-3: #101530;
-  --sky-4: #161D3E;
-  --border: rgba(255,255,255,0.06);
-  --border-strong: rgba(255,255,255,0.1);
+  --sky-0: #020510;
+  --sky-1: #040818;
+  --sky-2: #09122B;
+  --sky-3: #101D42;
+  --sky-4: #162856;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.13);
 
   --snow: #F5F5F7;
-  --snow-80: rgba(245,245,247,0.8);
-  --snow-50: rgba(245,245,247,0.5);
-  --snow-30: rgba(245,245,247,0.3);
+  --snow-80: rgba(245,245,247,0.82);
+  --snow-50: rgba(245,245,247,0.56);
+  --snow-30: rgba(245,245,247,0.34);
 
-  --accent: #8BAEE8;
-  --accent-dim: rgba(139,174,232,0.5);
-  --gold: #D4A849;
-  --gold-dim: rgba(212,168,73,0.4);
+  --accent: #95B8F6;
+  --accent-dim: rgba(149,184,246,0.45);
+  --gold: #E0B75C;
+  --gold-dim: rgba(224,183,92,0.42);
 
   --font-d: 'Space Grotesk', system-ui, sans-serif;
   --font-b: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -33,7 +34,7 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-b);
-  background: var(--sky-1);
+  background: var(--sky-0);
   color: var(--snow);
   line-height: 1.7;
   overflow-x: hidden;
@@ -43,7 +44,31 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-decoration: none; }
 
 
-/* ── Starfield canvas ────────────────────────── */
+/* ── Night sky atmosphere & starfield ────────── */
+.sky-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    /* Subtle cool teal-cyan Milky Way dust (right-center, echoing POLARIS banner) */
+    radial-gradient(ellipse 65% 45% at 72% 46%, rgba(16, 62, 108, 0.24), transparent 72%),
+    /* Deep indigo cosmic haze (top-center Polaris aura) */
+    radial-gradient(ellipse 75% 55% at 50% 14%, rgba(22, 42, 98, 0.45), transparent 75%),
+    /* Nocturnal midnight mist (bottom-left) */
+    radial-gradient(ellipse 60% 50% at 18% 78%, rgba(15, 34, 82, 0.34), transparent 70%),
+    /* Diagonal cosmic band */
+    linear-gradient(128deg, rgba(3, 6, 18, 0.96) 0%, rgba(8, 17, 44, 0.88) 46%, rgba(6, 15, 38, 0.92) 72%, rgba(2, 5, 16, 0.98) 100%);
+}
+
+/* Soft outer space vignette for deep contrast & legibility */
+.sky-atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 85% at 50% 50%, transparent 45%, rgba(1, 3, 10, 0.72) 100%);
+}
+
 #starfield {
   position: fixed;
   inset: 0;
@@ -66,6 +91,7 @@ a { color: var(--accent); text-decoration: none; }
 .section {
   padding: 7rem 0;
   position: relative;
+  z-index: 1;
 }
 
 .section + .section::before {
@@ -115,6 +141,20 @@ a { color: var(--accent); text-decoration: none; }
   text-align: center;
   position: relative;
   z-index: 1;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: min(760px, 120vw);
+  height: min(520px, 80vh);
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(149, 184, 246, 0.08) 0%, rgba(16, 40, 92, 0.06) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hero__content {
@@ -579,6 +619,20 @@ a { color: var(--accent); text-decoration: none; }
 .winner {
   text-align: center;
   padding: 8rem 0 6rem;
+  overflow: hidden;
+}
+
+.winner::after {
+  content: '';
+  position: absolute;
+  width: min(680px, 110vw);
+  height: 440px;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(224, 183, 92, 0.07) 0%, rgba(149, 184, 246, 0.04) 45%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .winner__star {
@@ -802,4 +856,20 @@ a { color: var(--accent); text-decoration: none; }
   .voting-summary { flex-direction: column; gap: 1rem; }
 
   .winner__score-num { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero__scroll-line,
+  .winner__star {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bar__fill {
+    transition: none;
+  }
 }
