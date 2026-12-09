@@ -38,9 +38,9 @@
       <p class="hero__period">Periode 2027 / 2028</p>
 
       <div class="hero__meta">
-        <span>XX Desember 2026</span>
+        <span>08 Desember 2026</span>
         <span class="hero__dot" aria-hidden="true"></span>
-        <span>XXX Pemilih</span>
+        <span>268 Pemilih</span>
       </div>
     </div>
 
@@ -107,11 +107,11 @@
             </h3>
           </div>
           <div class="paslon__data">
-            <span class="paslon__votes">XXX <small>suara</small></span>
-            <span class="paslon__pct">XX.XX%</span>
+            <span class="paslon__votes">158 <small>suara</small></span>
+            <span class="paslon__pct">58.96%</span>
           </div>
           <div class="bar">
-            <div class="bar__fill" data-width="55"></div>
+            <div class="bar__fill" data-width="58.96"></div>
           </div>
         </div>
       </div>
@@ -130,32 +130,37 @@
             </h3>
           </div>
           <div class="paslon__data">
-            <span class="paslon__votes">XXX <small>suara</small></span>
-            <span class="paslon__pct">XX.XX%</span>
+            <span class="paslon__votes">110 <small>suara</small></span>
+            <span class="paslon__pct">41.04%</span>
           </div>
           <div class="bar">
-            <div class="bar__fill" data-width="45"></div>
+            <div class="bar__fill" data-width="41.04"></div>
           </div>
         </div>
       </div>
 
       <div class="voting-summary reveal">
         <div class="voting-summary__item">
-          <span class="voting-summary__num">XXX</span>
+          <span class="voting-summary__num">268</span>
           <span class="voting-summary__label">Total Suara</span>
         </div>
         <div class="voting-summary__item">
-          <span class="voting-summary__num">X</span>
+          <span class="voting-summary__num">0</span>
           <span class="voting-summary__label">Tidak Sah</span>
         </div>
         <div class="voting-summary__item">
-          <span class="voting-summary__num">XXX</span>
+          <span class="voting-summary__num">268</span>
           <span class="voting-summary__label">Suara Sah</span>
         </div>
       </div>
 
-      <a href="https://docs.google.com/spreadsheets/d/PLACEHOLDER" target="_blank" rel="noopener noreferrer" class="sheet-link reveal">
-        Lihat Data Lengkap di Google Sheets ↗
+      <a class="sheet-link sheet-link--source reveal" href="https://docs.google.com/spreadsheets/d/1wptkY8lPO-jYTJEwAb3WFoe_F3h-LUhJ/edit?usp=sharing&amp;ouid=101288248254405785280&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">
+        <span>Lihat data asli hasil voting</span>
+        <span class="sheet-link__destination">Google Sheets</span>
+        <svg class="sheet-link__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M14 3h7v7m0-7L10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 13v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
     </div>
   </section>
@@ -173,54 +178,43 @@
         <table class="tbl">
           <thead>
             <tr>
-              <th>Aspek Penilaian</th>
-              <th>Bobot</th>
+              <th>Penilai</th>
+              <th>Skala</th>
               <th>Paslon 01</th>
               <th>Paslon 02</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Visi &amp; Misi</td>
-              <td class="center">30%</td>
-              <td class="num">XX</td>
-              <td class="num">XX</td>
+              <td>Pewawancara 1</td>
+              <td class="center">5</td>
+              <td class="num">3.67</td>
+              <td class="num">4.00</td>
             </tr>
             <tr>
-              <td>Program Kerja</td>
-              <td class="center">25%</td>
-              <td class="num">XX</td>
-              <td class="num">XX</td>
+              <td>Pewawancara 2</td>
+              <td class="center">5</td>
+              <td class="num">4.50</td>
+              <td class="num">4.50</td>
             </tr>
             <tr>
-              <td>Kepemimpinan</td>
-              <td class="center">20%</td>
-              <td class="num">XX</td>
-              <td class="num">XX</td>
-            </tr>
-            <tr>
-              <td>Komunikasi &amp; Presentasi</td>
-              <td class="center">15%</td>
-              <td class="num">XX</td>
-              <td class="num">XX</td>
-            </tr>
-            <tr>
-              <td>Pengetahuan Organisasi</td>
-              <td class="center">10%</td>
-              <td class="num">XX</td>
-              <td class="num">XX</td>
+              <td>Pewawancara 3</td>
+              <td class="center">5</td>
+              <td class="num">5.00</td>
+              <td class="num">5.00</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <td><strong>Total Nilai Wawancara</strong></td>
-              <td class="center"><strong>100%</strong></td>
-              <td class="num"><strong>XX.XX</strong></td>
-              <td class="num"><strong>XX.XX</strong></td>
+              <td><strong>Rata-rata (skala 5)</strong></td>
+              <td class="center"><strong>—</strong></td>
+              <td class="num"><strong>4.39</strong></td>
+              <td class="num"><strong>4.50</strong></td>
             </tr>
           </tfoot>
         </table>
       </div>
+      <p class="sheet-link reveal">Nilai wawancara dirata-ratakan dari tiga pewawancara, lalu dikonversi ke skala 100 (rata-rata ÷ 5 × 100) untuk kalkulasi akhir.</p>
     </div>
   </section>
 
@@ -246,18 +240,18 @@
           <dl class="recap__rows">
             <div class="recap__row">
               <dt>Voting SiCyCa (80%)</dt>
-              <dd class="recap__calc">XX.XX% × 0.8</dd>
-              <dd class="recap__val">XX.XX</dd>
+              <dd class="recap__calc">58.96% × 0.8</dd>
+              <dd class="recap__val">47.17</dd>
             </div>
             <div class="recap__row">
               <dt>Wawancara (20%)</dt>
-              <dd class="recap__calc">XX.XX × 0.2</dd>
-              <dd class="recap__val">XX.XX</dd>
+              <dd class="recap__calc">(4.39 ÷ 5 × 100) × 0.2</dd>
+              <dd class="recap__val">17.56</dd>
             </div>
             <div class="recap__row recap__row--total">
               <dt>Nilai Akhir</dt>
               <dd class="recap__calc"></dd>
-              <dd class="recap__val recap__val--accent">XX.XX</dd>
+              <dd class="recap__val recap__val--accent">64.73</dd>
             </div>
           </dl>
         </div>
@@ -276,18 +270,18 @@
           <dl class="recap__rows">
             <div class="recap__row">
               <dt>Voting SiCyCa (80%)</dt>
-              <dd class="recap__calc">XX.XX% × 0.8</dd>
-              <dd class="recap__val">XX.XX</dd>
+              <dd class="recap__calc">41.04% × 0.8</dd>
+              <dd class="recap__val">32.83</dd>
             </div>
             <div class="recap__row">
               <dt>Wawancara (20%)</dt>
-              <dd class="recap__calc">XX.XX × 0.2</dd>
-              <dd class="recap__val">XX.XX</dd>
+              <dd class="recap__calc">(4.50 ÷ 5 × 100) × 0.2</dd>
+              <dd class="recap__val">18.00</dd>
             </div>
             <div class="recap__row recap__row--total">
               <dt>Nilai Akhir</dt>
               <dd class="recap__calc"></dd>
-              <dd class="recap__val recap__val--accent">XX.XX</dd>
+              <dd class="recap__val recap__val--accent">50.83</dd>
             </div>
           </dl>
         </div>
@@ -306,9 +300,13 @@
       <p class="label label--gold reveal">Hasil Akhir</p>
       <p class="winner__congrats reveal">Selamat Kepada</p>
 
+      <figure class="winner__portrait reveal">
+        <img src="assets/PASLON 1.png" alt="Foto pasangan pemenang, Ramsi Mulya Wicaksana dan Muhammad Rafi' Afif" loading="lazy">
+      </figure>
+
       <h2 class="winner__name reveal">
-        <span class="pair-member">Nama Calon Ketua Pemenang</span>
-        <span class="pair-member">&amp; Nama Calon Wakil Pemenang</span>
+        <span class="pair-member">Ramsi Mulya Wicaksana</span>
+        <span class="pair-member">&amp; Muhammad Rafi' Afif</span>
       </h2>
 
       <p class="winner__role reveal">
@@ -318,12 +316,12 @@
 
       <div class="winner__score reveal">
         <span class="winner__score-label">Nilai Akhir</span>
-        <span class="winner__score-num">XX.XX</span>
+        <span class="winner__score-num">64.73</span>
       </div>
 
       <p class="winner__closing reveal">
         Semoga dapat mengemban amanah dengan penuh tanggung jawab
-        dan membawa HIMA S1 Sistem Informasi menuju kejayaan.
+        dan membawa HIMA S1 Sistem Informasi menuju yang lebih baik lagi.
       </p>
     </div>
   </section>

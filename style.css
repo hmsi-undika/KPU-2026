@@ -597,6 +597,43 @@ a { color: var(--accent); text-decoration: none; }
   border-color: var(--accent);
 }
 
+.sheet-link--source {
+  display: flex;
+  width: fit-content;
+  gap: 0.75rem;
+  margin: 0 auto;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: rgba(163, 196, 255, 0.05);
+  color: var(--snow-80);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.sheet-link--source:hover {
+  border-color: var(--accent);
+  background: rgba(163, 196, 255, 0.1);
+}
+
+.sheet-link--source:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sheet-link__destination {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.sheet-link__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
 
 /* ═══════════════════════════════════════════════
    WAWANCARA TABLE
@@ -794,6 +831,25 @@ a { color: var(--accent); text-decoration: none; }
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 1.5rem;
+}
+
+.winner__portrait {
+  position: relative;
+  width: clamp(180px, 32vw, 250px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 2rem;
+  padding: 6px;
+  border: 1px solid rgba(236, 195, 101, 0.48);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(236, 195, 101, 0.18), rgba(163, 196, 255, 0.08));
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.36), 0 0 38px rgba(236, 195, 101, 0.08);
+}
+
+.winner__portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
 }
 
 .winner__name {
