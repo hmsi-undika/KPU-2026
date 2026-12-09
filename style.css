@@ -71,9 +71,11 @@ a { color: var(--accent); text-decoration: none; }
 
 #starfield {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
 }
@@ -359,9 +361,34 @@ a { color: var(--accent); text-decoration: none; }
    VOTING
    ═══════════════════════════════════════════════ */
 .paslon {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
   margin-bottom: 3rem;
   padding-bottom: 3rem;
   border-bottom: 1px solid var(--border);
+}
+
+.paslon__portrait-wrap {
+  width: min(26%, 210px);
+  aspect-ratio: 3 / 4;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  background: var(--sky-2);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.32);
+}
+
+.paslon__portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.paslon__content {
+  flex: 1;
+  min-width: 0;
 }
 
 .paslon:last-of-type {
@@ -874,8 +901,16 @@ a { color: var(--accent); text-decoration: none; }
   }
 
   .paslon {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
     margin-bottom: 2.25rem;
     padding-bottom: 2.25rem;
+  }
+
+  .paslon__portrait-wrap {
+    width: min(100%, 210px);
+    align-self: center;
   }
 
   .paslon__head {
