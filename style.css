@@ -49,6 +49,7 @@ a { color: var(--accent); text-decoration: none; }
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
   background:
     /* Subtle cool teal-cyan Milky Way dust (right-center, echoing POLARIS banner) */
@@ -59,6 +60,82 @@ a { color: var(--accent); text-decoration: none; }
     radial-gradient(ellipse 60% 50% at 18% 78%, rgba(15, 34, 82, 0.34), transparent 70%),
     /* Diagonal cosmic band */
     linear-gradient(128deg, rgba(3, 6, 18, 0.96) 0%, rgba(8, 17, 44, 0.88) 46%, rgba(6, 15, 38, 0.92) 72%, rgba(2, 5, 16, 0.98) 100%);
+}
+
+/* A softly lit nebula adds a static layer behind the foreground stars. */
+.sky-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  background:
+    radial-gradient(ellipse 34% 45% at 77% 31%, rgba(63, 117, 220, 0.18), rgba(31, 65, 145, 0.09) 42%, transparent 74%),
+    radial-gradient(ellipse 54% 30% at 24% 76%, rgba(23, 105, 139, 0.14), transparent 72%),
+    radial-gradient(ellipse 62% 24% at 52% 104%, rgba(104, 139, 226, 0.12), transparent 72%);
+}
+
+.sky-orb {
+  position: fixed;
+  top: 12vh;
+  right: clamp(2rem, 11vw, 12rem);
+  width: clamp(180px, 24vw, 300px);
+  aspect-ratio: 1;
+  z-index: 0;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.sky-orb::before,
+.sky-orb::after {
+  content: '';
+  position: absolute;
+  inset: 4% -8%;
+  border: 1px solid rgba(146, 190, 255, 0.38);
+  border-radius: 50%;
+  transform: perspective(700px) rotateX(68deg) rotateZ(-24deg);
+}
+
+.sky-orb::before {
+  box-shadow: 0 0 18px rgba(72, 131, 224, 0.16);
+}
+
+.sky-orb::after {
+  inset: 17% -8%;
+  border-color: rgba(179, 209, 255, 0.22);
+}
+
+.sky-orb__body {
+  position: absolute;
+  inset: 17%;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(196, 220, 255, 0.34);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 34% 27%, rgba(221, 237, 255, 0.94), rgba(111, 164, 242, 0.76) 16%, rgba(44, 91, 178, 0.94) 44%, rgba(11, 29, 75, 0.99) 76%),
+    var(--sky-2);
+  box-shadow:
+    inset -24px -12px 42px rgba(0, 0, 0, 0.88),
+    inset 10px 6px 20px rgba(224, 239, 255, 0.28),
+    0 0 54px rgba(51, 114, 215, 0.26);
+}
+
+.sky-orb__body::before {
+  content: '';
+  position: absolute;
+  inset: 12% 2%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(165deg, transparent 0 13px, rgba(174, 207, 255, 0.16) 14px 16px, transparent 18px 34px);
+  opacity: 0.48;
+  mask-image: radial-gradient(ellipse at center, #000 34%, transparent 76%);
+}
+
+@media (max-width: 700px) {
+  .sky-orb {
+    top: 8vh;
+    right: -52px;
+    width: 200px;
+    opacity: 0.24;
+  }
 }
 
 /* Soft outer space vignette for deep contrast & legibility */

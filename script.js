@@ -100,7 +100,7 @@
 
     var area = w * h;
     // Dense field: ~240 on mobile, up to ~480 on large desktop
-    var count = Math.max(220, Math.min(480, Math.floor(area / 3600)));
+    var count = Math.max(60, Math.min(140, Math.floor(area / 10000)));
 
     for (var i = 0; i < count; i++) {
       var roll = Math.random();
@@ -297,6 +297,7 @@
   }
 
   var lastTime = 0;
+  var lastFrameAt = 0;
   var animationFrame = null;
 
   function scheduleDraw() {
@@ -308,6 +309,12 @@
   function draw(time) {
     animationFrame = null;
     if (!time) time = 0;
+    if (lastFrameAt && time - lastFrameAt < 1000 / 24) {
+      scheduleDraw();
+      return;
+    }
+
+    lastFrameAt = time;
     var dt = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0.016;
     lastTime = time;
 
@@ -370,10 +377,12 @@
       }
       shootingStars = [];
       lastTime = 0;
+      lastFrameAt = 0;
       return;
     }
 
     lastTime = 0;
+    lastFrameAt = 0;
     nextMeteorAt = performance.now() + 2400;
     if (prefersReducedMotion) draw(0);
     else scheduleDraw();
