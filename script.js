@@ -19,9 +19,7 @@
   var flareStars = [];
   var constellations = [];
   var shootingStars = [];
-  var nextMeteorAt = 2400;
-  var scrollY = window.scrollY || window.pageYOffset || 0;
-
+  var nextMeteorAt = 0;
   var STAR_COLORS = [
     '#FFFFFF',
     '#E8F0FF',
@@ -31,13 +29,30 @@
   ];
 
   function resize() {
+    var previousW = w;
+    var previousH = h;
     w = window.innerWidth;
     h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (previousW && previousH) {
+      var scaleX = w / previousW;
+      var scaleY = h / previousH;
+      stars.forEach(function (star) {
+        star.x *= scaleX;
+        star.y *= scaleY;
+      });
+      flareStars.forEach(function (star) {
+        star.x *= scaleX;
+        star.y *= scaleY;
+        star.r = w < 640 ? star.baseR * 0.68 : star.baseR;
+      });
+      seedConstellations();
+      shootingStars = [];
+    }
   }
 
   /* Pick horizontal positions biased toward outer sky or full sky */
@@ -49,19 +64,47 @@
     return w * (side === 'left' ? 0.08 + Math.random() * 0.14 : 0.78 + Math.random() * 0.15);
   }
 
+  function seedConstellations() {
+    constellations = [];
+    if (w < 760) return;
+
+    constellations.push({
+      alpha: 0.16,
+      points: [
+        { x: w * 0.04, y: h * 0.18, star: true, size: 4.5 },
+        { x: w * 0.065, y: h * 0.36, star: false, size: 2.2 },
+        { x: w * 0.115, y: h * 0.43, star: false, size: 2.2 },
+        { x: w * 0.155, y: h * 0.52, star: true, size: 4.0 },
+        { x: w * 0.135, y: h * 0.64, star: false, size: 2.2 },
+        { x: w * 0.205, y: h * 0.68, star: false, size: 2.2 },
+        { x: w * 0.225, y: h * 0.56, star: true, size: 3.6 },
+        { x: w * 0.155, y: h * 0.52, star: false, size: 0 }
+      ]
+    });
+
+    constellations.push({
+      alpha: 0.11,
+      points: [
+        { x: w * 0.82, y: h * 0.70, star: false, size: 2.0 },
+        { x: w * 0.88, y: h * 0.64, star: true, size: 3.4 },
+        { x: w * 0.93, y: h * 0.72, star: false, size: 2.0 },
+        { x: w * 0.90, y: h * 0.83, star: false, size: 2.0 },
+        { x: w * 0.82, y: h * 0.70, star: false, size: 0 }
+      ]
+    });
+  }
+
   function seed() {
     stars = [];
     flareStars = [];
-    constellations = [];
 
     var area = w * h;
     // Dense field: ~240 on mobile, up to ~480 on large desktop
-    var count = Math.max(220, Math.min(480, Math.floor(area / 3600)));
+    var count = Math.max(60, Math.min(140, Math.floor(area / 10000)));
 
     for (var i = 0; i < count; i++) {
       var roll = Math.random();
       var isDiamond = roll > 0.84;
-      var depth = 0.06 + Math.random() * 0.28;
 
       stars.push({
         x: Math.random() * w,
@@ -75,17 +118,16 @@
           ? 0.35 + Math.random() * 0.55
           : 0.16 + Math.random() * 0.62,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.35 + Math.random() * 1.15,
-        depth: depth
+        speed: 0.35 + Math.random() * 1.15
       });
     }
 
     // Signature Polaris cross-flare stars framing the reading column
     var flarePresets = [
-      { x: pickFlareX('right'), y: h * 0.24, r: 22, rot: Math.PI / 4, alpha: 0.85, depth: 0.18 },
-      { x: pickFlareX('right'), y: h * 0.58, r: 16, rot: Math.PI / 4, alpha: 0.65, depth: 0.14 },
-      { x: pickFlareX('left'),  y: h * 0.78, r: 24, rot: 0,           alpha: 0.82, depth: 0.20 },
-      { x: pickFlareX('left'),  y: h * 0.18, r: 13, rot: Math.PI / 4, alpha: 0.55, depth: 0.12 }
+      { x: pickFlareX('right'), y: h * 0.24, r: 22, rot: Math.PI / 4, alpha: 0.85 },
+      { x: pickFlareX('right'), y: h * 0.58, r: 16, rot: Math.PI / 4, alpha: 0.65 },
+      { x: pickFlareX('left'),  y: h * 0.78, r: 24, rot: 0,           alpha: 0.82 },
+      { x: pickFlareX('left'),  y: h * 0.18, r: 13, rot: Math.PI / 4, alpha: 0.55 }
     ];
 
     flarePresets.forEach(function (p, idx) {
@@ -93,48 +135,15 @@
         x: p.x,
         y: p.y,
         r: w < 640 ? p.r * 0.68 : p.r,
+        baseR: p.r,
         rot: p.rot,
         alpha: p.alpha,
-        depth: p.depth,
         phase: idx * 1.7,
         speed: 0.45 + idx * 0.12
       });
     });
 
-    // Subtle constellations (Ursa Minor / Polaris motif on left, geometric arc on right)
-    if (w >= 760) {
-      constellations.push({
-        depth: 0.1,
-        alpha: 0.16,
-        points: [
-          { x: w * 0.04, y: h * 0.18, star: true, size: 4.5 }, // Polaris tip
-          { x: w * 0.065, y: h * 0.36, star: false, size: 2.2 },
-          { x: w * 0.115, y: h * 0.43, star: false, size: 2.2 },
-          { x: w * 0.155, y: h * 0.52, star: true, size: 4.0 },
-          { x: w * 0.135, y: h * 0.64, star: false, size: 2.2 },
-          { x: w * 0.205, y: h * 0.68, star: false, size: 2.2 },
-          { x: w * 0.225, y: h * 0.56, star: true, size: 3.6 },
-          { x: w * 0.155, y: h * 0.52, star: false, size: 0 } // close dipper bowl
-        ]
-      });
-
-      constellations.push({
-        depth: 0.08,
-        alpha: 0.11,
-        points: [
-          { x: w * 0.82, y: h * 0.70, star: false, size: 2.0 },
-          { x: w * 0.88, y: h * 0.64, star: true, size: 3.4 },
-          { x: w * 0.93, y: h * 0.72, star: false, size: 2.0 },
-          { x: w * 0.90, y: h * 0.83, star: false, size: 2.0 },
-          { x: w * 0.82, y: h * 0.70, star: false, size: 0 }
-        ]
-      });
-    }
-  }
-
-  function wrapY(y, offset) {
-    var shifted = (y - offset) % h;
-    return shifted < 0 ? shifted + h : shifted;
+    seedConstellations();
   }
 
   /* Sharp four-pointed diamond sparkle */
@@ -155,14 +164,13 @@
 
   /* Luminous Polaris lens-flare star */
   function drawFlareStar(s, time) {
-    var y = wrapY(s.y, scrollY * s.depth);
     var twinkle = prefersReducedMotion
       ? 1
       : 0.78 + 0.22 * Math.sin(s.phase + time * 0.001 * s.speed);
     var alpha = s.alpha * twinkle;
 
     ctx.save();
-    ctx.translate(s.x, y);
+    ctx.translate(s.x, s.y);
 
     // Soft radial halo
     var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, s.r * 2.1);
@@ -194,41 +202,25 @@
     for (var i = 0; i < constellations.length; i++) {
       var c = constellations[i];
       var pts = c.points;
-      var minY = h;
-      var maxY = 0;
-      for (var k = 0; k < pts.length; k++) {
-        if (pts[k].y < minY) minY = pts[k].y;
-        if (pts[k].y > maxY) maxY = pts[k].y;
-      }
-      var span = maxY - minY;
-      var cycle = h + span + 120;
-      var offset = (scrollY * c.depth) % cycle;
-      // Wrap the entire constellation cleanly once it passes above the viewport
-      if (maxY - offset < -40) {
-        offset -= cycle;
-      }
-
       ctx.save();
       ctx.strokeStyle = 'rgba(165, 198, 255, ' + c.alpha + ')';
       ctx.lineWidth = 0.9;
       ctx.beginPath();
       for (var p = 0; p < pts.length; p++) {
-        var py = pts[p].y - offset;
-        if (p === 0) ctx.moveTo(pts[p].x, py);
-        else ctx.lineTo(pts[p].x, py);
+        if (p === 0) ctx.moveTo(pts[p].x, pts[p].y);
+        else ctx.lineTo(pts[p].x, pts[p].y);
       }
       ctx.stroke();
 
       // Star vertices
       for (var j = 0; j < pts.length; j++) {
         if (pts[j].size <= 0) continue;
-        var vy = pts[j].y - offset;
         ctx.fillStyle = 'rgba(225, 238, 255, ' + (c.alpha * 2.3) + ')';
         if (pts[j].star) {
-          drawDiamond(pts[j].x, vy, pts[j].size, 0.22);
+          drawDiamond(pts[j].x, pts[j].y, pts[j].size, 0.22);
         } else {
           ctx.beginPath();
-          ctx.arc(pts[j].x, vy, pts[j].size, 0, Math.PI * 2);
+          ctx.arc(pts[j].x, pts[j].y, pts[j].size, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -242,6 +234,8 @@
     var startY = h * (0.04 + Math.random() * 0.36);
     var angle = fromRight ? Math.PI * 0.78 : Math.PI * 0.22;
     var speed = 520 + Math.random() * 280;
+
+    if (shootingStars.length > 0) return;
 
     shootingStars.push({
       x: startX,
@@ -303,8 +297,24 @@
   }
 
   var lastTime = 0;
+  var lastFrameAt = 0;
+  var animationFrame = null;
+
+  function scheduleDraw() {
+    if (!prefersReducedMotion && !document.hidden && animationFrame === null) {
+      animationFrame = requestAnimationFrame(draw);
+    }
+  }
+
   function draw(time) {
+    animationFrame = null;
     if (!time) time = 0;
+    if (lastFrameAt && time - lastFrameAt < 1000 / 24) {
+      scheduleDraw();
+      return;
+    }
+
+    lastFrameAt = time;
     var dt = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0.016;
     lastTime = time;
 
@@ -313,10 +323,9 @@
     // 1. Constellations
     drawConstellations();
 
-    // 2. Dense dust & diamond stars with subtle scroll parallax
+    // 2. Dense dust & diamond stars
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      var sy = wrapY(s.y, scrollY * s.depth);
       var twinkle = prefersReducedMotion
         ? 1
         : 0.55 + 0.45 * Math.sin(s.phase + time * 0.001 * s.speed);
@@ -328,10 +337,10 @@
       ctx.fillStyle = s.color;
 
       if (s.diamond) {
-        drawDiamond(s.x, sy, s.r, 0.22);
+        drawDiamond(s.x, s.y, s.r, 0.22);
       } else {
         ctx.beginPath();
-        ctx.arc(s.x, sy, s.r, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -345,32 +354,38 @@
     // 4. Occasional shooting star
     drawShootingStars(dt, time);
 
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(draw);
-    }
+    scheduleDraw();
   }
 
   function init() {
     resize();
     seed();
+    nextMeteorAt = performance.now() + 2400;
     draw(0);
   }
 
-  window.addEventListener('scroll', function () {
-    scrollY = window.scrollY || window.pageYOffset || 0;
-    if (prefersReducedMotion) {
-      draw(0);
-    }
-  }, { passive: true });
-
-  var resizeTimer;
   window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      resize();
-      seed();
-      if (prefersReducedMotion) draw(0);
-    }, 180);
+    resize();
+    if (prefersReducedMotion) draw(0);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+      shootingStars = [];
+      lastTime = 0;
+      lastFrameAt = 0;
+      return;
+    }
+
+    lastTime = 0;
+    lastFrameAt = 0;
+    nextMeteorAt = performance.now() + 2400;
+    if (prefersReducedMotion) draw(0);
+    else scheduleDraw();
   });
 
   init();

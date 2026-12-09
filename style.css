@@ -49,6 +49,7 @@ a { color: var(--accent); text-decoration: none; }
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
   background:
     /* Subtle cool teal-cyan Milky Way dust (right-center, echoing POLARIS banner) */
@@ -61,6 +62,82 @@ a { color: var(--accent); text-decoration: none; }
     linear-gradient(128deg, rgba(3, 6, 18, 0.96) 0%, rgba(8, 17, 44, 0.88) 46%, rgba(6, 15, 38, 0.92) 72%, rgba(2, 5, 16, 0.98) 100%);
 }
 
+/* A softly lit nebula adds a static layer behind the foreground stars. */
+.sky-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  background:
+    radial-gradient(ellipse 34% 45% at 77% 31%, rgba(63, 117, 220, 0.18), rgba(31, 65, 145, 0.09) 42%, transparent 74%),
+    radial-gradient(ellipse 54% 30% at 24% 76%, rgba(23, 105, 139, 0.14), transparent 72%),
+    radial-gradient(ellipse 62% 24% at 52% 104%, rgba(104, 139, 226, 0.12), transparent 72%);
+}
+
+.sky-orb {
+  position: fixed;
+  top: 12vh;
+  right: clamp(2rem, 11vw, 12rem);
+  width: clamp(180px, 24vw, 300px);
+  aspect-ratio: 1;
+  z-index: 0;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.sky-orb::before,
+.sky-orb::after {
+  content: '';
+  position: absolute;
+  inset: 4% -8%;
+  border: 1px solid rgba(146, 190, 255, 0.38);
+  border-radius: 50%;
+  transform: perspective(700px) rotateX(68deg) rotateZ(-24deg);
+}
+
+.sky-orb::before {
+  box-shadow: 0 0 18px rgba(72, 131, 224, 0.16);
+}
+
+.sky-orb::after {
+  inset: 17% -8%;
+  border-color: rgba(179, 209, 255, 0.22);
+}
+
+.sky-orb__body {
+  position: absolute;
+  inset: 17%;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(196, 220, 255, 0.34);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 34% 27%, rgba(221, 237, 255, 0.94), rgba(111, 164, 242, 0.76) 16%, rgba(44, 91, 178, 0.94) 44%, rgba(11, 29, 75, 0.99) 76%),
+    var(--sky-2);
+  box-shadow:
+    inset -24px -12px 42px rgba(0, 0, 0, 0.88),
+    inset 10px 6px 20px rgba(224, 239, 255, 0.28),
+    0 0 54px rgba(51, 114, 215, 0.26);
+}
+
+.sky-orb__body::before {
+  content: '';
+  position: absolute;
+  inset: 12% 2%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(165deg, transparent 0 13px, rgba(174, 207, 255, 0.16) 14px 16px, transparent 18px 34px);
+  opacity: 0.48;
+  mask-image: radial-gradient(ellipse at center, #000 34%, transparent 76%);
+}
+
+@media (max-width: 700px) {
+  .sky-orb {
+    top: 8vh;
+    right: -52px;
+    width: 200px;
+    opacity: 0.24;
+  }
+}
+
 /* Soft outer space vignette for deep contrast & legibility */
 .sky-atmosphere::after {
   content: '';
@@ -71,9 +148,11 @@ a { color: var(--accent); text-decoration: none; }
 
 #starfield {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
 }
@@ -359,9 +438,34 @@ a { color: var(--accent); text-decoration: none; }
    VOTING
    ═══════════════════════════════════════════════ */
 .paslon {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
   margin-bottom: 3rem;
   padding-bottom: 3rem;
   border-bottom: 1px solid var(--border);
+}
+
+.paslon__portrait-wrap {
+  width: min(26%, 210px);
+  aspect-ratio: 3 / 4;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  background: var(--sky-2);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.32);
+}
+
+.paslon__portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.paslon__content {
+  flex: 1;
+  min-width: 0;
 }
 
 .paslon:last-of-type {
@@ -491,6 +595,43 @@ a { color: var(--accent); text-decoration: none; }
 
 .sheet-link:hover {
   border-color: var(--accent);
+}
+
+.sheet-link--source {
+  display: flex;
+  width: fit-content;
+  gap: 0.75rem;
+  margin: 0 auto;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: rgba(163, 196, 255, 0.05);
+  color: var(--snow-80);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.sheet-link--source:hover {
+  border-color: var(--accent);
+  background: rgba(163, 196, 255, 0.1);
+}
+
+.sheet-link--source:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sheet-link__destination {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.sheet-link__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--accent);
 }
 
 
@@ -692,6 +833,25 @@ a { color: var(--accent); text-decoration: none; }
   margin-bottom: 1.5rem;
 }
 
+.winner__portrait {
+  position: relative;
+  width: clamp(180px, 32vw, 250px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 2rem;
+  padding: 6px;
+  border: 1px solid rgba(236, 195, 101, 0.48);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(236, 195, 101, 0.18), rgba(163, 196, 255, 0.08));
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.36), 0 0 38px rgba(236, 195, 101, 0.08);
+}
+
+.winner__portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
 .winner__name {
   font-family: var(--font-d);
   font-size: clamp(1.85rem, 5vw, 2.85rem);
@@ -874,8 +1034,16 @@ a { color: var(--accent); text-decoration: none; }
   }
 
   .paslon {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
     margin-bottom: 2.25rem;
     padding-bottom: 2.25rem;
+  }
+
+  .paslon__portrait-wrap {
+    width: min(100%, 210px);
+    align-self: center;
   }
 
   .paslon__head {
